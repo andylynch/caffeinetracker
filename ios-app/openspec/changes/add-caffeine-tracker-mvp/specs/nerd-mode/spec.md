@@ -26,13 +26,9 @@ The system SHALL estimate a personal half-life by combining a prior (default 5 h
 - **WHEN** the user has given little feedback
 - **THEN** the estimate stays close to the prior and is labelled low confidence
 
-### Requirement: Assistant for questions
-The system SHALL let Nerd Mode users ask questions about their data and the model (e.g. "Why is my cutoff 11pm?").
+### Requirement: Explain this number
+The system SHALL let Nerd Mode users tap the level, cutoff time or daily total to see how it was calculated, using their own logs and settings, with no network access.
 
-#### Scenario: Explain a number
-- **WHEN** the user asks why the cutoff is 11pm
-- **THEN** the assistant explains using their logs, half-life and threshold
-
-#### Scenario: Privacy
-- **WHEN** the assistant needs a hosted model
-- **THEN** it asks for explicit consent and sends only the figures it needs
+#### Scenario: Why is my cutoff 11pm?
+- **WHEN** the user taps the cutoff time
+- **THEN** a panel lists the contributing logs, the half-life and threshold, and the working

@@ -13,5 +13,5 @@ Single-user, on-device. Widgets and intents must log without launching the app, 
 - Widget refresh limits -> use timelines at decay checkpoints, not per-minute.
 
 ## Open Questions
-- Nerd Mode "assistant" and "priors": see specs/nerd-mode. Assumed: (a) a Bayesian prior on personal half-life, and (b) an optional Q&A assistant. Confirm.
-- If the assistant calls a hosted model, only aggregated numbers leave the device, only with explicit opt-in.
+- "Prior": assumed to mean a Bayesian prior on personal half-life (see specs/nerd-mode). Confirm.
+- No assistant, hosted model or network calls: the app is fully standalone and on-device.

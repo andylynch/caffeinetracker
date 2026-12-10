@@ -8,7 +8,7 @@ People who drink several coffees a day have no fast, fun way to see their caffei
 - Home/Lock Screen widgets and Siri / Shortcuts logging via App Intents
 - A few playful insight cards
 - Optional gentle nudges (e.g. a friendly "last coffee by 2pm" note)
-- Optional Nerd Mode for tuning the model and asking questions
+- Optional on-device Nerd Mode for tuning the model and seeing how numbers are calculated
 
 ## Impact
 - New capabilities: drink-board, caffeine-level, health-sync, quick-log, insights, nudges, nerd-mode

@@ -38,4 +38,4 @@
 - [ ] 8.1 Settings toggle + advanced model parameters
 - [ ] 8.2 Prior-based personal half-life estimate + tests
 - [ ] 8.3 Decay curve chart and model explainer
-- [ ] 8.4 Assistant Q&A (decide on-device vs hosted)
+- [ ] 8.4 "Explain this number" panels
