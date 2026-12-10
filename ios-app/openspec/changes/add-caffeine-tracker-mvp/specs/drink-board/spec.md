@@ -6,7 +6,7 @@ The home screen: a visual board of the user's own drinks that can be logged with
 ## ADDED Requirements
 
 ### Requirement: Visual drink board
-The system SHALL show the user's drinks as a masonry grid of cards, each with name, caffeine mg and a photo or icon.
+The system SHALL show the user's drinks as a masonry grid of cards, each with name, caffeine mg and an icon.
 
 #### Scenario: First launch
 - **WHEN** the app opens for the first time
@@ -40,3 +40,11 @@ The system SHALL let users create, edit, favourite and reorder drinks.
 #### Scenario: Add a drink
 - **WHEN** the user adds "Dad's moka" at 90 mg
 - **THEN** it appears on the board and can be logged
+
+### Requirement: Icons by default, photos optional
+The system SHALL give every drink a built-in icon and SHALL let the user optionally replace it with their own photo.
+
+#### Scenario: Add a photo
+- **WHEN** the user picks a photo for "Dad's moka"
+- **THEN** the card shows the photo cropped to the card style
+- **AND** removing the photo restores the icon

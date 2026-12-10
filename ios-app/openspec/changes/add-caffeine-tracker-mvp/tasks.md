@@ -14,9 +14,10 @@
 - [ ] 3.2 Tap to log, long-press for size/time
 - [ ] 3.3 Tally badges + undo
 - [ ] 3.4 Add/edit custom drink, favourites ordering
+- [ ] 3.5 Built-in icon set + optional photo picker/crop
 
 ## 4. Health
-- [ ] 4.1 Authorization flow
+- [ ] 4.1 Onboarding Health gate + revoked-access state
 - [ ] 4.2 Write/delete dietaryCaffeine samples
 
 ## 5. Widgets and Siri
@@ -27,3 +28,14 @@
 ## 6. Insights
 - [ ] 6.1 Espresso-equivalents, peak hour, streak, weekly label
 - [ ] 6.2 Single swipeable insight card
+
+## 7. Nudges (optional)
+- [ ] 7.1 Settings: nudge opt-in, tone, quiet hours
+- [ ] 7.2 Local notification for the sleep cutoff
+- [ ] 7.3 Friendly in-app note when nearing the cutoff
+
+## 8. Nerd Mode (optional)
+- [ ] 8.1 Settings toggle + advanced model parameters
+- [ ] 8.2 Prior-based personal half-life estimate + tests
+- [ ] 8.3 Decay curve chart and model explainer
+- [ ] 8.4 Assistant Q&A (decide on-device vs hosted)

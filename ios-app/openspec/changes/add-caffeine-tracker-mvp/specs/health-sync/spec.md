@@ -1,7 +1,7 @@
 # Spec Delta
 
 ## Purpose
-Keep Apple Health in step with logged caffeine so Health is the long-term record.
+Make Apple Health the single record of caffeine, and keep it in step with logged caffeine so Health is the long-term record.
 
 ## ADDED Requirements
 
@@ -19,9 +19,13 @@ The system SHALL delete the Health sample when its log is deleted.
 - **WHEN** the user deletes a log
 - **THEN** its Health sample is removed
 
-### Requirement: Works without permission
-The system SHALL keep working locally if Health access is denied.
+### Requirement: Health is required
+The system SHALL require Apple Health write access to log drinks, and SHALL explain why during onboarding.
 
-#### Scenario: Denied
-- **WHEN** the user denies Health access
-- **THEN** logging still works and a dismissible banner offers to enable it
+#### Scenario: First launch
+- **WHEN** the user finishes onboarding
+- **THEN** the Health permission sheet is shown before the board is usable
+
+#### Scenario: Access denied or revoked
+- **WHEN** Health write access is denied or later revoked
+- **THEN** logging is paused and a clear prompt links to Settings to re-enable it
