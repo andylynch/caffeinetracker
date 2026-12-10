@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  Product: "Shot" - a very simple iOS caffeine tracker. One tap logs a favourite drink.
+  Stack: Swift 6, SwiftUI, SwiftData, HealthKit, WidgetKit, App Intents. iOS 17+.
+  Principles: logging in <2s; user's own drinks first; Apple Health is source of truth;
+  on-device only (no accounts, no backend); fun over clinical.
+  Reference: caffeine decay model mirrors custom_components/.../coordinator.py in this repo.
+
+rules:
+  specs:
+    - Use WHEN/THEN scenarios
+  tasks:
+    - Keep tasks to ~2 hours each
