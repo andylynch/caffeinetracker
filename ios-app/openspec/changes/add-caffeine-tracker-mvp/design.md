@@ -15,3 +15,9 @@ Single-user, on-device. Widgets and intents must log without launching the app, 
 ## Open Questions
 - "Prior": assumed to mean a Bayesian prior on personal half-life (see specs/nerd-mode). Confirm.
 - No assistant, hosted model or network calls: the app is fully standalone and on-device.
+
+## Home Assistant bridge
+- Calls HA REST `POST /api/services/caffeine_tracker/log_consumption` (and remove services) using the existing integration in this repo; no changes to the integration are expected.
+- Token in Keychain; user-supplied URL; HTTPS recommended, local HTTP allowed with a warning. Needs the iOS local-network permission.
+- Outbox table with retry; mirrored event IDs stored on Log for targeted removal.
+- App remains fully standalone: with the bridge off there are no network calls.

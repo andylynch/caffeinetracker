@@ -39,3 +39,9 @@
 - [ ] 8.2 Prior-based personal half-life estimate + tests
 - [ ] 8.3 Decay curve chart and model explainer
 - [ ] 8.4 "Explain this number" panels
+
+## 9. Home Assistant bridge (Nerd Mode)
+- [ ] 9.1 Settings: URL, token (Keychain), test connection, device picker
+- [ ] 9.2 Outbox + retry queue
+- [ ] 9.3 Mirror log and undo via caffeine_tracker services
+- [ ] 9.4 Verify against this repo's services.yaml and a real HA instance

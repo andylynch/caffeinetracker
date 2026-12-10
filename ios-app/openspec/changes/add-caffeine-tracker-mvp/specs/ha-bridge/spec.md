@@ -1,0 +1,48 @@
+# Spec Delta
+
+## Purpose
+Let Nerd Mode users mirror their logs to their own Home Assistant instance running the caffeine_tracker integration.
+
+## ADDED Requirements
+
+### Requirement: Opt-in, Nerd Mode only
+The system SHALL offer the Home Assistant bridge only when Nerd Mode is enabled, and SHALL make no connection to Home Assistant until the user configures it.
+
+#### Scenario: Default
+- **WHEN** Nerd Mode is off or the bridge is not configured
+- **THEN** the app makes no network calls
+
+### Requirement: User's own instance only
+The system SHALL connect only to the URL the user enters, authenticated with their long-lived access token, stored in the Keychain.
+
+#### Scenario: Connect
+- **WHEN** the user enters their HA URL and token and taps Test
+- **THEN** the app confirms the connection and shows the available caffeine_tracker devices to pick from
+
+### Requirement: Mirror logs
+The system SHALL call `caffeine_tracker.log_consumption` with the log's `mg`, `label` (drink name) and `timestamp`, targeting the chosen device.
+
+#### Scenario: Log a flat white
+- **WHEN** the user logs a 130 mg Flat White with the bridge on
+- **THEN** HA receives a log of 130 mg labelled "Flat White" with the same timestamp
+
+### Requirement: Mirror undo
+The system SHALL call `caffeine_tracker.remove_last_consumption` (or `remove_consumption` by event ID where known) when a mirrored log is deleted.
+
+#### Scenario: Undo
+- **WHEN** the user undoes a mirrored log
+- **THEN** the matching event is removed in HA
+
+### Requirement: Queue when offline
+The system SHALL queue mirror calls while HA is unreachable and retry them in order, without delaying or blocking local logging.
+
+#### Scenario: Away from home network
+- **WHEN** HA cannot be reached
+- **THEN** logging works as normal and queued calls are sent when it is reachable
+
+### Requirement: Health stays the record
+The system SHALL treat the app and Apple Health as the source of truth; the bridge is one-way, app to HA.
+
+#### Scenario: Conflict
+- **WHEN** an event is changed in HA
+- **THEN** the app's data is not modified
