@@ -19,6 +19,17 @@ The system SHALL ship with no default or hardcoded Home Assistant endpoint or cr
 - **WHEN** Nerd Mode is enabled for the first time
 - **THEN** the URL and token fields are empty and no connection is attempted
 
+### Requirement: HTTPS only
+The system SHALL accept only `https://` URLs, SHALL reject `http://` URLs with an explanation, and SHALL NOT disable certificate validation.
+
+#### Scenario: Plain HTTP entered
+- **WHEN** the user enters an `http://` URL
+- **THEN** the app refuses it and explains that HTTPS is required
+
+#### Scenario: Self-signed certificate
+- **WHEN** the instance uses a certificate the device does not trust
+- **THEN** the connection fails with a clear message, and the user can install their CA on the device
+
 #### Scenario: Remove
 - **WHEN** the user clears the bridge settings
 - **THEN** the URL, token and any queued calls are deleted
