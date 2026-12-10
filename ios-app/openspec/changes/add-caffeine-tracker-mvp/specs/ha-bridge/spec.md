@@ -12,8 +12,16 @@ The system SHALL offer the Home Assistant bridge only when Nerd Mode is enabled,
 - **WHEN** Nerd Mode is off or the bridge is not configured
 - **THEN** the app makes no network calls
 
-### Requirement: User's own instance only
-The system SHALL connect only to the URL the user enters, authenticated with their long-lived access token, stored in the Keychain.
+### Requirement: Bring your own URL and token
+The system SHALL ship with no default or hardcoded Home Assistant endpoint or credentials. The user supplies both their instance URL and their long-lived access token, and the token is stored in the Keychain and sent only to that URL.
+
+#### Scenario: Fresh install
+- **WHEN** Nerd Mode is enabled for the first time
+- **THEN** the URL and token fields are empty and no connection is attempted
+
+#### Scenario: Remove
+- **WHEN** the user clears the bridge settings
+- **THEN** the URL, token and any queued calls are deleted
 
 #### Scenario: Connect
 - **WHEN** the user enters their HA URL and token and taps Test
